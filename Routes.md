@@ -10,7 +10,7 @@
 
 ### User
 `/user/init` `get`
-> success : { id: String, username: String, email: String, hints: [], isPlayable: boolean }
+> success : { id: String, username: String, email: String, hints: [], isPlayable: boolean, image: String}
 
 `/user/createhints` `post`
 > body : { hints : String[] }
