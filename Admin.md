@@ -14,3 +14,24 @@
 `/admin/auth/init` 
 > success: { email: String }
 
+## admin
+`/admin/user` `delete`
+> body : { userid: String }
+
+> success : { userid: String}
+
+`/admin/config` `post`
+> body : { defaultYear: int, isRegister }
+
+> body : { defaultYear: int, isRegister }
+
+`/admin/event/group` `get`
+> success : { groupId: String, groupHints: {id:String,name:String}[], groupUser: {id:String,username:String}[] }[]
+
+`/admin/event/group` `delete`
+> body : { groupId: String}[]
+
+> success : { groupId: String, groupHints: {id:String,name:String}[], groupUser: {id:String,username:String}[] }[]
+
+`/admin/event/random` `post`
+> success : { groupId: String, groupHints: {id:String,name:String}[], groupUser: {id:String,username:String}[] }[]
