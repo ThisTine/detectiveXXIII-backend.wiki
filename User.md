@@ -82,7 +82,7 @@ RESPONSE
 |----------|:-------------:|------:|
 | status | `paring_success` or `paring_fail` or `event` | code's types |
 | event_next_hint? | `string` | hint for the next event location (nullable) |
-| opened_hint? | `string` | hint opened from filling event code (nullable)|
+| opened_hint? | `string`[] | hint opened from filling event code (nullable)|
 
 EXAMPLE 
 ```
@@ -159,4 +159,44 @@ partners: [{userId:"1",
 #### fail
 `401 unauthorized ` ( not logged in , year 3 - 4 )
 `400 bad request ` ( not finished the game yet )
+***
+
+***
+### get partners 
+ใช้เปิดคำไบ้โดยใช้ lifes 3 อัน
+#### URL
+`GET /openhint`
+
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| opened_hint | {userId: `1` or `2`,hint:string,isShow:boolean}[] | all hints included opned hints |
+
+EXAMPLE 
+```
+{hints:[{userId:1,hint:"ทดสอบ",isShow:true},
+    {userId:2,hint:"ทดสอบ",isShow:true},
+    {userId:1,hint:"ทดสอบ",isShow:true},
+    {userId:2,hint:"ทดสอบ",isShow:true},
+    {userId:1,hint:"ทดสอบ",isShow:true},
+    {userId:2,hint:"ทดสอบ",isShow:true},
+    {userId:1,hint:"ทดสอบ",isShow:true},
+    {userId:2,hint:"ทดสอบ",isShow:true},
+    {userId:1,hint:"ทดสอบ",isShow:true},
+    {userId:2,hint:"ทดสอบ",isShow:true},
+    {userId:1,hint:"คำไบ้ปลอม",isShow:false},
+    {userId:2,hint:"คำไบ้ปลอม",isShow:false},
+    {userId:1,hint:"คำไบ้ปลอม",isShow:false},
+    {userId:2,hint:"คำไบ้ปลอม",isShow:false},
+    {userId:1,hint:"คำไบ้ปลอม",isShow:false},
+    {userId:2,hint:"คำไบ้ปลอม",isShow:false},
+    {userId:1,hint:"คำไบ้ปลอม",isShow:false},
+    {userId:1,hint:"คำไบ้ปลอม",isShow:false}]
+}
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , year 3 - 4 )
+`400 bad request ` ( not enough lifes )
 ***
