@@ -127,15 +127,35 @@ EXAMPLE
 ***
 
 ### random event group
+random user into group event
 #### URL
 `GET /event/random`
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| groups | {id:string,hints:{location:string,id:string}[] }[] | all event groups |
+
+EXAMPLE 
+```
+{ groups: [{id:"ASdwasd",hints:[{id:"EFDXFE",location:"LX"}]}] }
+```
 
 ***
 
 ### get Event groups
 #### URL
 `GET /eventgroup`
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| groups | {id:string,hints:{location:string,id:string}[] }[] | all event groups |
 
+EXAMPLE 
+```
+{ groups: [{id:"ASdwasd",hints:[{id:"EFDXFE",location:"LX"}]}] }
+```
 ***
  
 ### create event group
