@@ -10,3 +10,14 @@
 #### fail
 `redirected to callback error `
 
+***
+
+### logout
+ใช้สำหรับการ logout ออกจาก app
+#### URL
+`GET /logout` 
+#### success
+` {status: "success"} `
+#### fail
+` 500 sever failed `
+
