@@ -37,6 +37,25 @@ partnerCount : 1 }
 `401 unauthorized ` ( not logged in , year 3 - 4 )
 
 ***
+### get event
+ใช้ get paring code ของ user
+#### URL
+`GET /event`
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| location | string | event location |
+
+EXAMPLE 
+```
+{ location : "lx building" }
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , year 3 - 4 )
+
+***
 
 ### get code
 ใช้ get paring code ของ user
@@ -139,7 +158,7 @@ EXAMPLE
 ### get partners 
 ใช้ get สายรหัสของเรา ***ต้อง verify ก่อนว่าคนนั้นจบเกมหรือมีพี่รหัสแล้ว***
 #### URL
-`GET /hints`
+`GET /partners`
 
 #### success
 RESPONSE
