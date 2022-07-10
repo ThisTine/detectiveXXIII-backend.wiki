@@ -161,19 +161,91 @@ EXAMPLE
 ### create event group
 #### URL
 `POST /eventgroup`
+#### request body
+REQUEST BODY
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| hints | {id:string}[] | hint's ids from event hints id |
+EXAMPLE
+```
+{ hints: [{id:"ASDW"},{id:"ASDV"},...]}
+```
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| id | string | group's id |
+| hints | {id:string,location:string}[] | hints from this group
 
+EXAMPLE 
+```
+{id:"ASDWASDFASCDSVDESsdfds",
+hints: [{id:"ASDWASDdc",location:"LX"},...] 
+}
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , not admin )
 
 ***
 
 ### delete event group
 #### URL
 `DELETE /eventgroup`
+#### request body
+REQUEST BODY
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| id | string | event id |
+
+EXAMPLE
+```
+{ id: "Asdwasd" }
+```
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| id | string | event id |
+
+EXAMPLE 
+```
+{ id: "Asdwasd" }
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , not admin )
 
 ***
 
 ### put event hints to event group
 #### URL
 `PUT /eventgroup`
+#### request body
+REQUEST BODY
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| hints | {id:string}[] | hint's ids from event hints id |
+EXAMPLE
+```
+{ hints: [{id:"ASDW"},{id:"ASDV"},...]}
+```
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| id | string | group's id |
+| hints | {id:string,location:string}[] | hints from this group
+
+EXAMPLE 
+```
+{id:"ASDWASDFASCDSVDESsdfds",
+hints: [{id:"ASDWASDdc",location:"LX"},...] 
+}
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , not admin )
 
 ***
 
