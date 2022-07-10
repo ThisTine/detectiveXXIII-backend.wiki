@@ -19,6 +19,8 @@ RESPONSE
 | lifes | `0 or 1 or 2 or 3 or 4 or 5 ` | remaining life(s) |
 | hints | `{ id : string, text: string }[]` | user's hints |
 | status | `filling hints` or `waiting` or `playing` | player status |
+| isGameReady | boolean | game status |
+| partnerCount | ` 1 or 2 ` | number of partners not include user itself |
 
 EXAMPLE 
 ```
@@ -26,7 +28,9 @@ EXAMPLE
 name: "SITTICHOK OUAMSIRI", email: "tine@thistine.com",
 year: 2, lifes: 5 ,
 hints: [ "สวัสดี" , "นี่คือคำไบ้" ]
-status: "filling hints" }
+status: "filling hints",
+isGameReady : false,
+partnerCount : 1 }
 ```
 
 #### fail
@@ -34,7 +38,7 @@ status: "filling hints" }
 
 ***
 
-### code
+### get code
 ใช้ get paring code ของ user
 #### URL
 `GET /code`
@@ -56,4 +60,103 @@ end: DatetimeObject}
 #### fail
 `401 unauthorized ` ( not logged in , year 3 - 4 )
 
+***
+
+### send code
+ใช้ get paring code ของ user
+#### URL
+`POST /code`
+#### request body
+REQUEST BODY
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| code | string | submit code |
+
+EXAMPLE
+```
+{ code: "AX35YA" }
+```
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| status | `paring_success` or `paring_fail` or `event` | code's types |
+| event_next_hint? | `string` | hint for the next event location (nullable) |
+| opened_hint? | `string` | hint opened from filling event code (nullable)|
+
+EXAMPLE 
+```
+{ status : "paring_success" }
+```
+```
+{ status : "event", event_next_hint: "lx", opened_hint:"นี่คือคำใบ้" }
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , year 3 - 4 )
+
+`400 badrequest | code is not valid `
+
+***
+
+### get hints
+ใช้ get คำใบ้ของสายรหัสเรา
+#### URL
+`GET /hints`
+
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| hints | {userId: `1` or `2`,hint:string,isShow:boolean}[] | list of hints |
+
+EXAMPLE 
+```
+{hints:[{userId:1,hint:"ทดสอบ",isShow:true},
+    {userId:2,hint:"ทดสอบ",isShow:true},
+    {userId:1,hint:"ทดสอบ",isShow:true},
+    {userId:2,hint:"ทดสอบ",isShow:true},
+    {userId:1,hint:"ทดสอบ",isShow:true},
+    {userId:2,hint:"ทดสอบ",isShow:true},
+    {userId:1,hint:"ทดสอบ",isShow:true},
+    {userId:2,hint:"ทดสอบ",isShow:true},
+    {userId:1,hint:"ทดสอบ",isShow:true},
+    {userId:2,hint:"ทดสอบ",isShow:true},
+    {userId:1,hint:"คำไบ้ปลอม",isShow:false},
+    {userId:2,hint:"คำไบ้ปลอม",isShow:false},
+    {userId:1,hint:"คำไบ้ปลอม",isShow:false},
+    {userId:2,hint:"คำไบ้ปลอม",isShow:false},
+    {userId:1,hint:"คำไบ้ปลอม",isShow:false},
+    {userId:2,hint:"คำไบ้ปลอม",isShow:false},
+    {userId:1,hint:"คำไบ้ปลอม",isShow:false},
+    {userId:1,hint:"คำไบ้ปลอม",isShow:false}]
+}
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , year 3 - 4 )
+***
+### get partners 
+ใช้ get สายรหัสของเรา ***ต้อง verify ก่อนว่าคนนั้นจบเกมหรือมีพี่รหัสแล้ว***
+#### URL
+`GET /hints`
+
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| partners | {userId: string,name,img?:{type:"Buffer",data:number[]} }[] | list of partners |
+
+EXAMPLE 
+```
+{
+partners: [{userId:"1",
+            name: "SITTICHOK OUAMSIRI",
+            img:{type:"Buffer", data: [100,123,23,243,23,243,55,...] }
+          }]
+}
+```
+#### fail
+`401 unauthorized ` ( not logged in , year 3 - 4 )
+`400 bad request ` ( not finished the game yet )
 ***
