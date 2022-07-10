@@ -130,6 +130,7 @@ EXAMPLE
 #### URL
 `GET /event/random`
 
+***
 
 ### get Event groups
 #### URL
@@ -160,14 +161,107 @@ EXAMPLE
 #### URL
 `GET /event/hint`
 
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| hints | {id:string,location:string}[] | all hints |
+
+EXAMPLE 
+```
+{ hints : [{id:"asdwasd",location:"LX"}]}
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , not admin )
+
+***
+
+
 ### delete event hints
 #### URL
 `DELETE /event/hint`
+#### request body
+REQUEST BODY
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| id | string | event id |
+
+EXAMPLE
+```
+{ id: "Asdwasd" }
+```
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| id | string | event id |
+
+EXAMPLE 
+```
+{ id: "Asdwasd" }
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , not admin )
+***
 
 ### create event hints
 #### URL
 `POST /event/hint`
+#### request body
+REQUEST BODY
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| location | string | location
+
+EXAMPLE
+```
+{ location: "LX" }
+```
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| id | string | event id |
+| location | string | event location |
+
+EXAMPLE 
+```
+{ id: "Asdwasd", location: "LX" }
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , not admin )
+
+***
+
 
 ### edit event hints
 #### URL
 `PUT /event/hint`
+#### request body
+REQUEST BODY
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| id | string | hint id |
+| location | string | new location |
+
+EXAMPLE
+```
+{ id: "Adswasd", location: "LX" }
+```
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| id | string | event id |
+| location | string | event location |
+
+EXAMPLE 
+```
+{ id: "Asdwasd", location: "LX" }
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , not admin )
