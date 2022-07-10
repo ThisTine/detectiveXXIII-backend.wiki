@@ -76,3 +76,32 @@ EXAMPLE
 `401 unauthorized ` ( not logged in , not admin )
 ***
 
+### game config
+#### URL
+`DELETE /config` 
+#### request body
+REQUEST BODY
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| isGameReady | boolean | game status |
+| isEventReady | boolean | set game Event|
+
+EXAMPLE
+```
+{ isGameReady: true, isEventReady: false }
+```
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| isGameReady | boolean | game status |
+| isEventReady | boolean | set game Event|
+
+EXAMPLE 
+```
+{ isGameReady: true, isEventReady: false }
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , not admin )
+***
