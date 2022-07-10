@@ -1,1 +1,78 @@
-Hello :)
+# Using for CRUD data.
+**this path goes under /admin/*****
+
+### init
+#### URL
+`GET /`
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| id | string | userId |
+| name | string | name and surname |
+| email | string | email |
+
+EXAMPLE 
+```
+{ id: "4573782c-4e40-43c2-92b4-93d53adf8cb2" ,
+name: "SITTICHOK OUAMSIRI", 
+email: "tine@thistine.com"}
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , not admin )
+
+***
+
+### get user
+#### URL
+`GET /user` 
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| users | USERTYPE[] | list of all users
+
+USERTYPE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| id | string | userId |
+| name | string | name and surname |
+| email | string | email |
+| year | ` 1 or 2 ` | user's achademic year |
+| lifes | `0 or 1 or 2 or 3 or 4 or 5 ` | remaining life(s) |
+| status | `filling hints` or `waiting` or `playing` | player status |
+| partnerCount | ` 1 or 2 ` | number of partners not include user itself |
+
+EXAMPLE 
+```
+[{ id: "4573782c-4e40-43c2-92b4-93d53adf8cb2" ,
+name: "SITTICHOK OUAMSIRI", email: "tine@thistine.com",
+year: 2, lifes: 5 ,
+status: "filling hints",
+isGameReady : false,
+partnerCount : 1 },...]
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , not admin )
+***
+
+### delete user
+#### URL
+`DELETE /user` 
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| id | string | user's id
+
+EXAMPLE 
+```
+{ id: "4573782c-4e40-43c2-92b4-93d53adf8cb2"}
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , not admin )
+***
+
