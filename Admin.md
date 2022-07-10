@@ -58,6 +58,26 @@ partnerCount : 1 },...]
 `401 unauthorized ` ( not logged in , not admin )
 ***
 
+### get codes
+#### URL
+`GET /codes` 
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| rooms | string[] | list of all rooms
+| events | string[] | list of all event hints code
+
+EXAMPLE 
+```
+{ rooms: ["ASD34","$%Esdf#"],
+events : ["ADSW","ASD%%"] }
+```
+
+#### fail
+`401 unauthorized ` ( not logged in , not admin )
+***
+
 ### delete user
 #### URL
 `DELETE /user` 
@@ -105,3 +125,49 @@ EXAMPLE
 #### fail
 `401 unauthorized ` ( not logged in , not admin )
 ***
+
+### random event group
+#### URL
+`GET /event/random`
+
+
+### get Event groups
+#### URL
+`GET /eventgroup`
+
+***
+ 
+### create event group
+#### URL
+`POST /eventgroup`
+
+
+***
+
+### delete event group
+#### URL
+`DELETE /eventgroup`
+
+***
+
+### put event hints to event group
+#### URL
+`PUT /eventgroup`
+
+***
+
+### get event hints
+#### URL
+`GET /event/hint`
+
+### delete event hints
+#### URL
+`DELETE /event/hint`
+
+### create event hints
+#### URL
+`POST /event/hint`
+
+### edit event hints
+#### URL
+`PUT /event/hint`
