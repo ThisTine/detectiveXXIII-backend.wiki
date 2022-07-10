@@ -1,37 +1,29 @@
 ## Admin Routes
 
 ### Auth
-`/admin/auth/register` `post`
-> body : { token: String, email: String, password: String }
-
-> success: { email: String } cookie: adminToken(httpOnly)
-
-`/admin/auth/login` `post`
-> body : { email: String, password: String }
-
-> success: { email: String }
-
-`/admin/auth/init` 
-> success: { email: String }
+`/admin/init` `get`
+> success: { email: string, username: string}
 
 ## admin
 `/admin/user` `delete`
-> body : { userid: String }
+> body : { userid: string}
 
-> success : { userid: String}
+> success : { userid: string}
 
 `/admin/config` `post`
-> body : { defaultYear: int, isRegister }
+> body : { isRegister:boolean, isEvent:boolean }
+> success : { isRegister:boolean, isEvent:boolean }
 
-> body : { defaultYear: int, isRegister }
+`/admin/event/location `get`
+> success : { id: string, location: string }
+> body
 
 `/admin/event/group` `get`
-> success : { groupId: String, groupHints: {id:String,name:String}[], groupUser: {id:String,username:String}[] }[]
+> success : { groupId: string, groupHints: {id:string,name:string}[], groupUser: {id:string,username:string}[] }[]
 
 `/admin/event/group` `delete`
-> body : { groupId: String}[]
-
-> success : { groupId: String, groupHints: {id:String,name:String}[], groupUser: {id:String,username:String}[] }[]
+> body : { groupId: string}
+> success : { groupId: string}
 
 `/admin/event/random` `post`
-> success : { groupId: String, groupHints: {id:String,name:String}[], groupUser: {id:String,username:String}[] }[]
+> success : { groupId: string, groupHints: {id:string,name:string}[], groupUser: {id:string,username:string}[] }[]
