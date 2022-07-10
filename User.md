@@ -162,7 +162,7 @@ partners: [{userId:"1",
 ***
 
 ***
-### get partners 
+### open hint
 ใช้เปิดคำไบ้โดยใช้ lifes 3 อัน
 #### URL
 `GET /openhint`
